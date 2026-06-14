@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+@keyframes scan {
+  0% {
+    top: 0%;
+  }
+  50% {
+    top: 98%;
+  }
+  100% {
+    top: 0%;
+  }
+}
+
+.animate-scanner {
+  animation: scan 3s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.15;
+    box-shadow: 0 0 10px var(--color-cyan-400);
+  }
+  50% {
+    opacity: 0.35;
+    box-shadow: 0 0 25px var(--color-cyan-400);
+  }
+}
+
+/* Base configuration for Cyber-Themes */
+:root {
+  transition: all 0.3s ease-in-out;
+}
+
+/* --- THEME 1: NEON CYBERPUNK (Default Cyan / Purple) --- */
+.theme-neon {
+  --theme-id: "neon";
+}
+
+/* --- THEME 2: MATRIX CODE (Forest Emerald Green) --- */
+.theme-matrix {
+  --theme-id: "matrix";
+  /* Overwrite Cyan with vibrant Matrix code green */
+  --color-cyan-300: #86efac;
+  --color-cyan-400: #22c55e;
+  --color-cyan-500: #16a34a;
+  --color-cyan-600: #15803d;
+  --color-cyan-900: #14532d;
+  --color-cyan-950: #052e16;
+  
+  /* Overwrite Purple/violet with dark system emeralds */
+  --color-purple-400: #4ade80;
+  --color-purple-500: #15803d;
+  --color-purple-600: #166534;
+  --color-purple-950: #022c11;
+  
+  /* Overwrite background grays/slates with pure deep green terminal void */
+  --color-slate-950: #020403;
+  --color-slate-900: #040906;
+  --color-slate-800: #08140e;
+  --color-slate-700: #122c1f;
+  --color-slate-500: #22c55e;
+  --color-slate-400: #4ade80;
+}
+
+/* --- THEME 3: LIQUID AMBER (Retro Solar Orange) --- */
+.theme-amber {
+  --theme-id: "amber";
+  /* Overwrite Cyan with neon solar Amber */
+  --color-cyan-300: #fcd34d;
+  --color-cyan-400: #f59e0b;
+  --color-cyan-500: #d97706;
+  --color-cyan-600: #b45309;
+  --color-cyan-900: #78350f;
+  --color-cyan-950: #451a03;
+  
+  /* Overwrite Purple with warm retro orange core */
+  --color-purple-400: #fb923c;
+  --color-purple-500: #ea580c;
+  --color-purple-600: #c2410c;
+  --color-purple-950: #2a0e02;
+  
+  /* Overwrite slate backgrounds with cozy stone terminal tones */
+  --color-slate-950: #0c0a09;
+  --color-slate-900: #1c1917;
+  --color-slate-800: #292524;
+  --color-slate-700: #44403c;
+  --color-slate-500: #f59e0b;
+  --color-slate-400: #fcd34d;
+}
+
+/* --- THEME 4: CRIMSON OVERLORD (Cyber Red Hack) --- */
+.theme-crimson {
+  --theme-id: "crimson";
+  /* Overwrite Cyan with bright digital Crimson */
+  --color-cyan-300: #fda4af;
+  --color-cyan-400: #f43f5e;
+  --color-cyan-500: #e11d48;
+  --color-cyan-600: #be123c;
+  --color-cyan-900: #881337;
+  --color-cyan-950: #4c0519;
+  
+  /* Overwrite Purple with deep mystic dark orchids */
+  --color-purple-400: #c084fc;
+  --color-purple-500: #9333ea;
+  --color-purple-600: #7e22ce;
+  --color-purple-950: #2e0854;
+  
+  /* Overwrite background with obsidian / midnight carbon grays */
+  --color-slate-950: #09090b;
+  --color-slate-900: #18181b;
+  --color-slate-800: #27272a;
+  --color-slate-700: #3f3f46;
+  --color-slate-500: #f43f5e;
+  --color-slate-400: #fda4af;
+}
+
+/* --- THEME 5: LIGHT DOSSIER (Accessible Cyber Light Mode) --- */
+.theme-light {
+  --theme-id: "light";
+  
+  /* Overwrite background with elegant warm/cool white grays */
+  --color-slate-950: #f8fafc;
+  --color-slate-900: #f1f5f9;
+  --color-slate-800: #e2e8f0;
+  --color-slate-700: #cbd5e1;
+  --color-slate-600: #94a3b8;
+  --color-slate-500: #64748b;
+  --color-slate-400: #475569;
+  --color-slate-300: #334155;
+  --color-slate-200: #1e293b;
+  --color-slate-100: #0f172a;
+  --color-slate-50: #020617;
+  
+  /* Overwrite Cyan with high-contrast elegant dark digital blues */
+  --color-cyan-50: #e0f2fe;
+  --color-cyan-100: #bae6fd;
+  --color-cyan-200: #7dd3fc;
+  --color-cyan-300: #38bdf8;
+  --color-cyan-400: #0284c7;  /* Deep vibrant cyber blue */
+  --color-cyan-500: #0369a1;  /* High contrast dark blue */
+  --color-cyan-600: #075985;
+  --color-cyan-900: #0c4a6e;
+  --color-cyan-950: #0f172a;  /* Swap so bg-cyan-950 is dark, or slate-100 */
+  
+  /* Overwrite Purple/Value with royal indigo/purple accents */
+  --color-purple-400: #7c3aed;
+  --color-purple-500: #6d28d9;
+  --color-purple-600: #5b21b6;
+  --color-purple-950: #e0e7ff; /* Reverse purple-950 base for elegant backgrounds */
+  
+  /* High contrast Blue overrides for LinkedIn button and general tags */
+  --color-blue-50: #f0f9ff;
+  --color-blue-100: #e0f2fe;
+  --color-blue-400: #0369a1;  /* Highly readable dark LinkedIn blue */
+  --color-blue-500: #02507d;
+  --color-blue-900: #e0f2fe;  /* Reverse blue-900 background tint */
+  --color-blue-950: #f1f5f9;  /* Reverse blue-950 background tint */
+
+  /* High contrast Green overrides for stats/active pill badges */
+  --color-green-400: #15803d;  /* Highly readable deep green */
+  --color-green-500: #166534;
+  --color-green-950: #f0fdf4;  /* Reverse green-950 background tint */
+  
+  --color-emerald-400: #0f766e;
+  --color-emerald-500: #115e59;
+  
+  /* High contrast Red/Crimson overrides for security alerts and Red theme accents */
+  --color-rose-400: #be123c;  /* Crisp crimson rose text */
+  --color-rose-500: #9f1239;
+  --color-rose-950: #fff1f2;  /* Reverse rose-950 background tint */
+}
